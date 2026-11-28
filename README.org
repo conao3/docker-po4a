@@ -1,8 +1,8 @@
 #+author: conao3
 #+date: <2018-10-25 Thu>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-po4a: po4a meets docker as standalone CLI tool" width="880"></p>
-#+html: <p align="center"><strong>po4a meets docker as standalone CLI tool</strong></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-po4a: Run po4a from a Docker container as a standalone CLI tool" width="880"></p>
+#+html: <p align="center"><strong>Run po4a from a Docker container as a standalone CLI tool</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-po4a" alt="License"></a> <a href="https://github.com/conao3/docker-po4a/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-po4a?style=flat" alt="GitHub stars"></a></p>
 #+html: <p align="center"><a href="#description">Description</a> | <a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#information">Information</a></p>
 #+html: <h1>docker-po4a</h1>
