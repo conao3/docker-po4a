@@ -1,9 +1,0 @@
-language: generic
-dist: trusty
-
-git:
-  depth: 1
-
-script:
-  - make build
-  - docker container run -i --rm conao3/po4a:latest po4a --version

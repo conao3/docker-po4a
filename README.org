@@ -4,13 +4,14 @@
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-po4a: Run po4a from a Docker container as a standalone CLI tool" width="880"></p>
 #+html: <p align="center"><strong>Run po4a from a Docker container as a standalone CLI tool</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-po4a" alt="License"></a> <a href="https://github.com/conao3/docker-po4a/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-po4a?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#description">Description</a> | <a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#information">Information</a></p>
+#+html: <p align="center"><a href="#description">Description</a> | <a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#information">Information</a></p>
 #+html: <h1>docker-po4a</h1>
 
 * Table of Contents
 - [[#description][Description]]
 - [[#install][Install]]
 - [[#usage][Usage]]
+- [[#development][Development]]
 - [[#information][Information]]
 
 * Description
@@ -19,29 +20,36 @@ A standalone Docker image for [[https://github.com/mquinson/po4a][po4a]], the PO
 This image lets you run po4a without installing Perl dependencies on your system.
 
 * Install
-Make sure Docker is installed on your system.
+Install [[https://docs.docker.com/get-docker/][Docker]] and verify that the Docker daemon is running:
 
 #+begin_src bash
-# macOS
-brew install docker
-brew cask install docker
-
-# Verify installation
 docker version
 #+end_src
+
+Build the current image from this checkout:
+
+#+begin_src bash
+make build
+#+end_src
+
+The current image uses the po4a package from Debian stable (Trixie) instead
+of compiling po4a and its dependencies with CPAN. The upstream version is
+set by Debian; the old ~PO4A_VERSION~ build argument is not used. The
+legacy examples used the versioned image ~conao3/po4a:0.55~; the examples
+below use the tag produced by ~make build~.
 
 * Usage
 ** Basic Usage
 Run po4a directly from the Docker image:
 
 #+begin_src bash
-docker container run -i --rm conao3/po4a:0.55 --version
+docker container run -i --rm conao3/po4a:latest --version
 #+end_src
 
 For convenience, create an alias:
 
 #+begin_src bash
-alias po4a='docker container run -i --rm conao3/po4a:0.55'
+alias po4a='docker container run -i --rm conao3/po4a:latest'
 po4a --version
 #+end_src
 
@@ -49,17 +57,29 @@ po4a --version
 The default entrypoint is ~po4a~. To use other bundled tools like ~po4a-translate~, override the entrypoint:
 
 #+begin_src bash
-docker container run -i --rm --entrypoint="" conao3/po4a:0.55 po4a-translate --version
+docker container run -i --rm --entrypoint="" conao3/po4a:latest po4a-translate --version
 #+end_src
 
 You can set up aliases for all the bundled tools:
 
 #+begin_src bash
-alias po4a='docker container run -i --rm conao3/po4a:0.55'
-alias po4a-gettextize='docker container run -i --rm --entrypoint="" conao3/po4a:0.55 po4a-gettextize'
-alias po4a-normalize='docker container run -i --rm --entrypoint="" conao3/po4a:0.55 po4a-normalize'
-alias po4a-translate='docker container run -i --rm --entrypoint="" conao3/po4a:0.55 po4a-translate'
-alias po4a-updatepo='docker container run -i --rm --entrypoint="" conao3/po4a:0.55 po4a-updatepo'
+alias po4a='docker container run -i --rm conao3/po4a:latest'
+alias po4a-gettextize='docker container run -i --rm --entrypoint="" conao3/po4a:latest po4a-gettextize'
+alias po4a-normalize='docker container run -i --rm --entrypoint="" conao3/po4a:latest po4a-normalize'
+alias po4a-translate='docker container run -i --rm --entrypoint="" conao3/po4a:latest po4a-translate'
+alias po4a-updatepo='docker container run -i --rm --entrypoint="" conao3/po4a:latest po4a-updatepo'
+#+end_src
+
+* Development
+Run ~make check~ to build the image and run the same smoke checks as CI.
+~make test~ checks an already-built image. The tests verify ~--version~ for
+the default command and the four bundled tools, and extract a message from
+a synthetic manual page. Test containers have no network access.
+
+Set ~TAG~ to use a separate local tag:
+
+#+begin_src bash
+make check TAG=local
 #+end_src
 
 * Information

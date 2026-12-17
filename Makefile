@@ -1,7 +1,16 @@
 TAG ?= latest
+export IMAGE ?= conao3/po4a:$(TAG)
+
+.PHONY: build test check push
 
 build: Dockerfile
-	docker image build -t conao3/po4a:$(TAG) .
+	docker build --tag "$$IMAGE" .
+
+test:
+	bash tests/smoke.sh "$$IMAGE"
+
+check: build
+	$(MAKE) test
 
 push: build
-	docker push conao3/po4a:$(TAG)
+	docker push "$$IMAGE"
